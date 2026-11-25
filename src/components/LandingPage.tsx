@@ -38,10 +38,6 @@ const LandingPage = () => {
             <div className="flex flex-wrap gap-x-3 w-80 font-semibold text-stone-500 mobile:text-xs">
               {[
                 {
-                  city: "ahmedabad",
-                  geometry: { lat: "23.0258", lng: "72.5873" },
-                },
-                {
                   city: "bangalore",
                   geometry: { lat: "12.9719", lng: "77.5937" },
                 },
