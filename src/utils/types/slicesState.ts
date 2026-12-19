@@ -1,6 +1,6 @@
-import { DishInfo, SuggestionCard } from "./fetchedData";
+import { DishInfo, GeoLocationData, SuggestionCard } from "./fetchedData";
 export type GeoLocationState = {
-  currentLocations: GeoLocationStateProp[];
+  currentLocation: GeoLocationData;
 };
 export type GeoLocationStateProp = {
   city: string;
