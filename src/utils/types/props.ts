@@ -66,6 +66,7 @@ export type MenuCategoryProps = {
   category: Dish[];
   isVeg: boolean;
   isShown: boolean;
+  resName: string;
   setViewCategory: (index: string) => void;
 };
 
