@@ -994,11 +994,11 @@ export type ImageBadge = {
 
 export type DishRatings = {
   aggregatedRating: {
-    rating: string;
-    ratingCount: string; // e.g. "820 ratings"
-    ratingCountV2: string; // e.g. "820"
+    rating?: string;
+    ratingCount?: string; // e.g. "820 ratings"
+    ratingCountV2?: string; // e.g. "820"
   };
-  ratingsPresentationConfig: {
+  ratingsPresentationConfig?: {
     bgGradient: {
       colours: string[];
       gradientDirection: string;
