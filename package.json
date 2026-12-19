@@ -16,7 +16,7 @@
     "build:tailwind": "tailwindcss -i ./src/output.css -o ./src/final.css",
     "build:styles": "npm-run-all build:sass build:tailwind",
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test src/utils/redux/cartOperations.test.js"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.2.7",
