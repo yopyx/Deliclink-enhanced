@@ -10,7 +10,7 @@ const MenuCategory = ({
   setViewCategory,
 }: MenuCategoryProps) => {
   const vegList = category.filter((item) => isVeg && item.card.info.isVeg);
-  const { items } = useAppSelector((store) => store.cart);
+  const { cartData } = useAppSelector((store) => store.cart);
   return (
     <div className="w-[100%] bg-slate-50/50 rounded-lg">
       {!isVeg || (isVeg && vegList.length) ? (
@@ -35,7 +35,7 @@ const MenuCategory = ({
             <FoodItem
               info={item.card.info}
               checkout={false}
-              storedItems={items}
+              storedItems={cartData}
             />
           </div>
         ))}
