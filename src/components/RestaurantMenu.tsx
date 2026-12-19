@@ -5,7 +5,6 @@ import MenuCategory from "./MenuCategory";
 import { useQuery } from "@tanstack/react-query";
 import getMenuData from "../utils/functions/getMenuData";
 import { useAppSelector } from "../utils/types/reactReduxHooks";
-import { GeoLocationStateProp } from "../utils/types/slicesState";
 import {
   isMenuCategoriesData,
   isMenuData2,
@@ -19,19 +18,21 @@ import NoResults from "./error/NoResults";
 const RestaurantMenu = () => {
   const [veg, setVeg] = useState(false);
   const [viewCategory, setViewCategory] = useState("");
-  const locationsList = useAppSelector(
-    (store) => store.geoLocation.currentLocations
-  ) as GeoLocationStateProp[];
+  const currentLocation = useAppSelector(
+    (store) => store.geoLocation.currentLocation,
+  );
   const { rsId } = useParams();
   const { data, status, error } = useQuery({
-    queryKey: ["menu", rsId],
+    queryKey: ["menu", rsId, currentLocation?.geometry?.lat, currentLocation?.geometry?.lng],
     queryFn: () =>
       getMenuData(
-        locationsList[locationsList.length - 1].geometry.lat,
-        locationsList[locationsList.length - 1].geometry.lng,
+        currentLocation.geometry.lat,
+        currentLocation.geometry.lng,
         rsId || ""
       ),
-    enabled: rsId !== undefined,
+    enabled:
+      rsId !== undefined &&
+      Boolean(currentLocation?.geometry?.lat && currentLocation?.geometry?.lng),
   });
   const offers = useMemo(() => {
     return (
@@ -143,6 +144,7 @@ const RestaurantMenu = () => {
               category={c}
               isVeg={veg}
               isShown={viewCategory === c[0].card.info.id}
+              resName={rsId || ""}
               setViewCategory={setViewCategory}
             />
           ))
