@@ -960,7 +960,7 @@ export type DishInfo = {
   category: string; // e.g. "Rolls"
   description?: string;
   imageId?: string;
-  inStock: number; // 1 | 0
+  inStock?: number; // 1 | 0
   isVeg?: 1; // only present on veg items
   price: number; // paise
   variants: object;
