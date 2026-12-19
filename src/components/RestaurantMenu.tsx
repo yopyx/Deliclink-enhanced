@@ -144,6 +144,7 @@ const RestaurantMenu = () => {
               category={c}
               isVeg={veg}
               isShown={viewCategory === c[0].card.info.id}
+              resName={rsId || ""}
               setViewCategory={setViewCategory}
             />
           ))
