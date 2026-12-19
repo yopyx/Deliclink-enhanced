@@ -965,8 +965,8 @@ export type DishInfo = {
   price: number; // paise
   variants: object;
   variantsV2: object;
-  maxAddons: number; // -1 = unlimited
-  maxFreeAddons: number; // -1 = unlimited
+  maxAddons?: number; // -1 = unlimited
+  maxFreeAddons?: number; // -1 = unlimited
   ribbon: Ribbon | object;
   itemBadge: object;
   badgesV2: object;
