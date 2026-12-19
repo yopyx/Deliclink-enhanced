@@ -30,7 +30,8 @@ const cartSlice = createSlice({
     removeItem: (state: CartState, action: PayloadAction<DishRef>) => {
       const { res, id } = action.payload;
       const dish = state.cartData?.[res]?.[id];
-      if (dish?.num > 1) {
+      if (!dish) return;
+      if (dish.num > 1) {
         dish.num--;
       } else {
         if (Object.keys(state.cartData?.[res]).length == 1) {
@@ -45,7 +46,8 @@ const cartSlice = createSlice({
     removeItemGroup: (state: CartState, action: PayloadAction<DishRef>) => {
       const { res, id } = action.payload;
       const dish = state.cartData?.[res]?.[id];
-      const count = dish?.num;
+      if (!dish) return;
+      const count = dish.num;
       const totalPrice = dish?.num * dish?.data?.price;
       delete state.cartData?.[res]?.[id];
       if (Object.keys(state.cartData[res]).length == 0) {
