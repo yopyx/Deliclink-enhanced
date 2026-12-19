@@ -7,6 +7,7 @@ const MenuCategory = ({
   category,
   isVeg,
   isShown,
+  resName,
   setViewCategory,
 }: MenuCategoryProps) => {
   const vegList = category.filter((item) => isVeg && item.card.info.isVeg);
@@ -36,6 +37,7 @@ const MenuCategory = ({
               info={item.card.info}
               checkout={false}
               storedItems={cartData}
+              resName={resName}
             />
           </div>
         ))}
