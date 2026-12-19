@@ -27,9 +27,14 @@ app.use("/", menuDataRouter);
 app.use("/", resListRouter);
 
 app.use((err, req, res, next) => {
-  res.json({
-    message: err.message,
-    status: err.status,
+  const status =
+    Number.isInteger(err.status) && err.status >= 400 && err.status <= 599
+      ? err.status
+      : 500;
+
+  res.status(status).json({
+    message: err.message || "Internal server error",
+    status,
   });
 });
 
