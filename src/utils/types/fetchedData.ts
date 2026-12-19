@@ -998,17 +998,7 @@ export type DishRatings = {
     ratingCount?: string; // e.g. "820 ratings"
     ratingCountV2?: string; // e.g. "820"
   };
-  ratingsPresentationConfig?: {
-    bgGradient: {
-      colours: string[];
-      gradientDirection: string;
-    };
-    ratingIconColor: string;
-    ratingTextColor: string;
-    ratingCountTextColor: string;
-    ratingFontName: string;
-    ratingCountFontName: string;
-  };
+  ratingsPresentationConfig?: object;
 };
 
 export type DishAnalytics = {
