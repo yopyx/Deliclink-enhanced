@@ -961,7 +961,7 @@ export type DishInfo = {
   description?: string;
   imageId?: string;
   inStock?: number; // 1 | 0
-  isVeg?: 1; // only present on veg items
+  isVeg?: number; // upstream sends numeric flags when present
   price: number; // paise
   variants: object;
   variantsV2: object;
