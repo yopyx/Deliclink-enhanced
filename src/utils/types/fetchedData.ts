@@ -954,31 +954,7 @@ export type DISH = {
   analytics?: DishAnalytics;
 };
 
-export type DishInfo = {
-  id: string;
-  name: string;
-  category: string; // e.g. "Rolls"
-  description?: string;
-  imageId?: string;
-  inStock?: number; // 1 | 0
-  isVeg?: number; // upstream sends numeric flags when present
-  price: number; // paise
-  variants: object;
-  variantsV2: object;
-  maxAddons?: number; // -1 = unlimited
-  maxFreeAddons?: number; // -1 = unlimited
-  ribbon: Ribbon | object;
-  itemBadge: object;
-  badgesV2: object;
-  ratings?: DishRatings;
-  imageBadges?: ImageBadge[];
-  parentId: string;
-  priceComparisonComms: object;
-  instrumentationMetaMap: {
-    swiggy_listing_price: string;
-    swiggy_final_price: string;
-  };
-};
+export type DishInfo = Dish["card"]["info"];
 
 export type Ribbon = {
   text?: string; // e.g. "MUST TRY"
