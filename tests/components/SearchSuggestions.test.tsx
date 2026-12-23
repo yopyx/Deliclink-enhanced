@@ -32,7 +32,18 @@ const unsupportedSuggestion = {
 describe("SearchSuggestions", () => {
   beforeEach(() => {
     mockedGetSearchSuggestions.mockResolvedValue({
-      data: { suggestions: [restaurantSuggestion, unsupportedSuggestion] },
+      statusCode: 200,
+      data: {
+        query: "pizza",
+        highlightPreText: "",
+        highlightPostText: "",
+        suggestions: [restaurantSuggestion, unsupportedSuggestion],
+        userIntent: "RESTAURANT",
+      },
+      tid: "test-tid",
+      sid: "test-sid",
+      deviceId: "test-device",
+      csrfToken: null,
     } as SearchSuggestionsData);
   });
 
